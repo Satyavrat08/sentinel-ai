@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root,
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --primary: 166 100% 50%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --border: 166 100% 50% / 0.1;
+    --ring: 166 100% 50%;
+    --radius: 0.75rem;
+    --sentinel-bg: #0a0e17;
+    --sentinel-surface: #111827;
+    --sentinel-card: rgba(17, 24, 39, 0.6);
+    --sentinel-border-color: rgba(0, 255, 200, 0.1);
+    --grid-color: rgba(0, 255, 200, 0.03);
+  }
+
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 166 80% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --border: 214 32% 91%;
+    --ring: 166 80% 35%;
+    --sentinel-bg: #f1f5f9;
+    --sentinel-surface: #ffffff;
+    --sentinel-card: rgba(255, 255, 255, 0.85);
+    --sentinel-border-color: rgba(15, 118, 110, 0.15);
+    --grid-color: rgba(15, 118, 110, 0.04);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply transition-colors duration-300;
+  }
+  body {
+    @apply text-foreground font-sans antialiased;
+    background-color: var(--sentinel-bg);
+    background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--sentinel-card);
+    @apply backdrop-blur-xl rounded-xl;
+    border: 1px solid var(--sentinel-border-color);
+  }
+  .neon-text {
+    @apply text-sentinel-cyan;
+    text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+  }
+  .light .neon-text {
+    @apply text-teal-700;
+    text-shadow: none;
+  }
+  .neon-border {
+    @apply border border-sentinel-cyan/30;
+    box-shadow: 0 0 15px rgba(0, 255, 200, 0.1);
+  }
+}

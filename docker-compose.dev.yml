@@ -1,0 +1,35 @@
+version: "3.9"
+
+# Development overrides — hot reload + bind mounts
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  backend:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      ENVIRONMENT: development
+    volumes:
+      - ./backend:/app
+
+  worker:
+    command: python -m app.worker
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+
+    command: npm run dev
+
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: https://here-clothing-reasonable-assistance.trycloudflare.com/api/v1
+      NEXT_PUBLIC_WS_URL: wss://here-clothing-reasonable-assistance.trycloudflare.com/ws
+      NEXT_PUBLIC_APP_URL: https://upper-desert-labour-rug.trycloudflare.com
+
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next

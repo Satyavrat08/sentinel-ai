@@ -1,0 +1,88 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Electron
+desktop/dist/
+desktop/out/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-data/
+
+# Reports output
+reports_output/
+*.pdf
+
+# TypeScript
+*.tsbuildinfo
+# Python virtual environments
+backend/venv/
+backend/.venv/
+
+# Python cache
+**/__pycache__/
+**/*.py[cod]
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Windows
+Desktop.ini
+
+# Local databases
+*.sqlite3
+*.db
+
+# Temporary files
+tmp/
+temp/
+
+# Cursor AI
+.cursor/
+
+# Coverage
+coverage/
+.coverage.*
